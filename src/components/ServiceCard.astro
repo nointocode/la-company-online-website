@@ -1,0 +1,31 @@
+---
+import Action from './Action.astro';
+import type { services } from '../data/services';
+interface Props { service: typeof services[number] }
+const { service } = Astro.props;
+---
+
+<article class:list={['card', service.note && 'bg-subtle']}>
+  <div class="flex flex-col gap-gutter-md">
+    <header class="flex flex-col gap-gutter-xs">
+      <h3 class="text-title-lg text-ink">{service.title}</h3>
+      <p class="text-body-sm text-secondary text-pretty">{service.description}</p>
+    </header>
+    <div class="py-gutter-sm border-y border-line">
+      <span class="text-label-sm text-secondary block">{service.note ? 'Cotización' : 'Precio promedio'}</span>
+      <span class:list={['font-mono text-mono-md tabular-nums', service.note ? 'text-ink' : 'text-brand']}>{service.price}</span>
+    </div>
+    {service.features ? (
+      <ul class="flex flex-col gap-gutter-sm text-body-sm text-ink">
+        {service.features.map(feature => (
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true">check</span><span>{feature}</span></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-body-sm text-secondary">{service.note}</p>
+    )}
+  </div>
+  <footer>
+    <Action href="#contacto" size="full" variant={service.note ? 'secondary' : 'primary'}>{service.action}</Action>
+  </footer>
+</article>

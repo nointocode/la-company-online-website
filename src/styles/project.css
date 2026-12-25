@@ -1,0 +1,29 @@
+.project-prose {
+  @apply text-body-md text-secondary break-words;
+  line-height: 1.65;
+}
+
+.project-prose > * + * { @apply mt-5; }
+.project-prose h2 {
+  @apply mt-10 pt-gutter-lg border-t border-line text-ink font-medium;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.project-prose h2:first-child { @apply mt-0 pt-0 border-0; }
+.project-prose h3 { @apply mt-7 text-title-lg text-ink; }
+.project-prose strong { @apply font-semibold text-ink; }
+.project-prose a { @apply text-brand underline underline-offset-4; }
+.project-prose :is(ul, ol) { @apply pl-5 flex flex-col gap-2.5; }
+.project-prose ul { @apply list-disc; }
+.project-prose ol { @apply list-decimal; }
+.project-prose blockquote { @apply border-l-[3px] border-brand bg-subtle py-gutter-md px-5 rounded-r text-ink; }
+.project-prose code { @apply font-mono text-body-sm bg-muted text-ink py-0.5 px-1.5 rounded-sm; }
+.project-prose pre { @apply font-mono text-body-sm bg-inverse text-inverse-ink p-5 rounded-md overflow-x-auto; }
+.project-prose pre code { @apply bg-transparent text-inherit p-0; }
+.project-prose table { @apply block w-full overflow-x-auto rounded-md border border-line text-[15px]; }
+.project-prose :is(th, td) { @apply px-gutter-md py-3 text-left border-b border-line; }
+.project-prose th { @apply bg-subtle text-ink font-semibold; }
+.project-prose td:nth-child(2) { @apply w-full; }
+.project-prose td:first-child { min-width: 12rem; }
+.project-prose tr:last-child td { @apply border-b-0; }

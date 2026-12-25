@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import Action from '../../components/Action.astro';
+import Layout from '../../layouts/Layout.astro';
+import { filters } from '../../data/portfolio';
+import { getPublishedProjects, type PublishedProject } from '../../data/projects';
+import '../../styles/project.css';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedProjects();
+  return entries.map(entry => ({
+    params: { slug: entry.data.detail.slug },
+    props: { entry },
+  }));
+}
+
+interface Props { entry: PublishedProject }
+const { entry } = Astro.props;
+const { title, category, detail } = entry.data;
+const categoryLabel = filters.find(filter => filter.category === category)?.label;
+const { Content } = await render(entry);
+const facts = [
+  ['Categoría', detail.service],
+  ['Tiempo de entrega', detail.duration],
+  ['Modalidad', detail.mode],
+  ['Fuente de contenido', `${entry.id}.md`],
+];
+---
+
+<Layout title={`${title} — Taller Nexo`} description={detail.summary}>
+  <header class="border-b border-line">
+    <div class="wrapper py-section-sm md:py-section-md flex flex-col gap-gutter-lg">
+      <nav aria-label="Ruta de navegación" class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-secondary">
+        <a href="/" class="hover:text-ink">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/proyectos/" class="hover:text-ink">Portafolio</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink" aria-current="page">{title}</span>
+      </nav>
+      <div class="flex flex-col gap-gutter-md max-w-4xl">
+        <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm">
+          <span class="text-brand bg-subtle border border-line rounded-full px-gutter-md py-1">{categoryLabel}</span>
+          <span class="text-secondary">{detail.location} · Entrega en {detail.duration}</span>
+        </div>
+        <h1 class="text-display-md-mobile md:text-display-md text-balance">{title}</h1>
+        <p class="text-body-lg text-secondary text-pretty">{detail.summary}</p>
+      </div>
+      <div class="rounded-lg border border-line bg-subtle p-gutter-sm">
+        <img src={detail.image} alt={detail.alt} class="w-full aspect-[16/9] max-h-[520px] object-cover rounded-md" />
+      </div>
+    </div>
+  </header>
+
+  <div class="border-b border-line">
+    <div class="wrapper py-section-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <article aria-label={title} class="lg:col-span-8 min-w-0 project-prose">
+        <Content />
+      </article>
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg lg:sticky lg:top-24 min-w-0">
+        <div class="rounded-lg border border-line bg-subtle p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-mono text-mono-sm text-brand">Ficha técnica</h2>
+          <dl class="flex flex-col gap-gutter-md border-t border-line pt-gutter-md">
+            {facts.map(([label, value], index) => (
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <dt class="text-body-sm text-secondary">{label}</dt>
+                <dd class:list={['break-words min-w-0', index === facts.length - 1 ? 'font-mono text-mono-sm' : 'text-label-md']}>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="rounded-lg border border-line bg-paper p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="text-title-lg">¿Necesitas algo similar para tu cliente?</h2>
+          <p class="text-body-sm text-secondary text-pretty">Cuéntanos qué tipo de landing o sitio requiere tu agencia y te enviamos un estimado de costo y tiempo de entrega.</p>
+          <Action href="/#contacto" icon="chat">Cotizar proyecto similar</Action>
+          <a href="/proyectos/" class="inline-flex items-center justify-center gap-gutter-xs text-label-md text-secondary hover:text-ink pt-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            Ver todos los proyectos
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Layout>

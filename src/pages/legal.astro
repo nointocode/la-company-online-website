@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Información legal — Taller Nexo">
+  <section class="border-b border-line bg-subtle">
+    <div class="wrapper py-section-sm md:py-section-md flex flex-col gap-gutter-lg">
+      <nav aria-label="Ruta de navegación" class="flex items-center gap-gutter-xs font-mono text-mono-sm text-secondary">
+        <a href="/" class="hover:text-ink">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink">Información legal</span>
+      </nav>
+
+      <div class="flex flex-col gap-gutter-sm max-w-3xl">
+        <span class="font-mono text-mono-sm text-brand">Información legal</span>
+        <h1 class="text-display-md-mobile md:text-display-md text-ink text-balance">Política de tratamiento de datos y confidencialidad</h1>
+        <p class="text-body-md text-secondary">Última actualización: diciembre de 2026 · Medellín, Colombia.</p>
+      </div>
+
+      <nav class="documents flex flex-wrap items-center gap-gutter-sm" aria-label="Documentos legales disponibles">
+        <a href="#doc-datos" aria-current="true">Tratamiento de datos</a>
+        <a href="#doc-nda">Confidencialidad (NDA)</a>
+        <a href="#doc-terminos">Términos de servicio</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-canvas">
+    <div class="wrapper py-section-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <aside class="lg:col-span-4 rounded-lg border border-line bg-subtle p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-24">
+        <span class="font-mono text-mono-sm text-brand">Contenido del documento</span>
+        <nav aria-label="Tabla de contenido" class="flex flex-col gap-gutter-sm border-t border-line pt-gutter-md">
+          <a href="#responsable">1. Responsable del tratamiento</a>
+          <a href="#finalidad">2. Finalidad y datos recolectados</a>
+          <a href="#confidencialidad">3. Reserva marca blanca</a>
+          <a href="#derechos">4. Derechos de los titulares</a>
+          <a href="#contacto-legal">5. Canal de atención</a>
+        </nav>
+      </aside>
+
+      <article id="doc-datos" class="min-w-0 lg:col-span-8 lg:col-start-5">
+        <h2 id="responsable">1. Responsable del tratamiento</h2>
+        <p><strong>Taller Nexo</strong>, con domicilio principal en Medellín, Colombia y correo electrónico de contacto <a href="mailto:hola@tallernexo.co">hola@tallernexo.co</a>, actúa como responsable del tratamiento de los datos personales suministrados por agencias, representantes comerciales y clientes potenciales a través de nuestros canales digitales.</p>
+        <p>Esta política se rige por lo dispuesto en la <strong>Ley 1581 de 2012</strong>, el Decreto 1377 de 2013 y demás normas concordantes sobre protección de datos personales en Colombia.</p>
+
+        <h2 id="finalidad">2. Finalidad y datos recolectados</h2>
+        <p>Los datos recolectados mediante formularios de cotización, WhatsApp o correo electrónico se utilizan exclusivamente para gestionar la relación comercial B2B con tu agencia:</p>
+        <div tabindex="0" role="region" aria-label="Tipos de datos y plazos de conservación" class="overflow-x-auto rounded-md border border-line">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de dato</th>
+                <th>Finalidad principal</th>
+                <th>Conservación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nombre y datos de agencia</td>
+                <td>Elaborar cotizaciones y propuestas técnicas</td>
+                <td>Duración de la relación comercial</td>
+              </tr>
+              <tr>
+                <td>Correo y número de WhatsApp</td>
+                <td>Seguimiento de proyectos y entregas</td>
+                <td>Hasta solicitud de supresión</td>
+              </tr>
+              <tr>
+                <td>Documentación de proyecto</td>
+                <td>Ejecución técnica bajo marca blanca</td>
+                <td>Según acuerdo de confidencialidad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="confidencialidad">3. Reserva marca blanca</h2>
+        <blockquote>
+          La información técnica, diseños, credenciales temporales y briefs compartidos por las agencias nunca se utilizan para contactar directamente a sus clientes finales ni se publican sin autorización expresa.
+        </blockquote>
+        <p>Una vez finalizado el proyecto y entregados los accesos acordados, las credenciales temporales utilizadas durante el desarrollo se eliminan de nuestros registros internos.</p>
+
+        <h2 id="derechos">4. Derechos de los titulares</h2>
+        <p>Como titular de los datos personales, puedes ejercer en cualquier momento tus derechos a:</p>
+        <ul>
+          <li>Conocer, actualizar y rectificar los datos suministrados.</li>
+          <li>Solicitar prueba de la autorización otorgada para el tratamiento.</li>
+          <li>Revocar la autorización o solicitar la supresión total de tu información cuando no exista deber legal o contractual vigente.</li>
+        </ul>
+
+        <h2 id="contacto-legal">5. Canal de atención</h2>
+        <p>Para consultas, reclamos o solicitudes relacionadas con el tratamiento de datos personales, escribe a <a href="mailto:hola@tallernexo.co">hola@tallernexo.co</a> indicando el asunto <strong>Protección de datos</strong>. Responderemos dentro de los plazos establecidos por la normativa colombiana vigente.</p>
+      </article>
+
+      <article id="doc-nda" class="min-w-0 lg:col-span-8 lg:col-start-5">
+        <h2 id="alcance-nda">1. Alcance del acuerdo marca blanca</h2>
+        <p>Toda colaboración entre <strong>Taller Nexo</strong> y la agencia contratante opera bajo estricta reserva comercial. Nuestro equipo actúa únicamente como brazo de desarrollo técnico sin visibilidad frente al cliente final de la agencia.</p>
+
+        <h2 id="no-divulgacion">2. Compromisos de no divulgación</h2>
+        <ul>
+          <li>No contactar, solicitar ni ofrecer servicios de forma directa al cliente final de la agencia.</li>
+          <li>No incluir marcas, logos ni enlaces propios en el código fuente, pie de página o panel administrativo entregado.</li>
+          <li>Restringir el acceso a archivos y repositorios únicamente al equipo asignado al proyecto.</li>
+        </ul>
+
+        <h2 id="propiedad-intelectual">3. Propiedad intelectual</h2>
+        <p>Una vez completado el pago acordado por cada hito o proyecto, los derechos patrimoniales sobre el código personalizado desarrollado pasan íntegramente a la agencia contratante para su entrega al cliente final.</p>
+      </article>
+
+      <article id="doc-terminos" class="min-w-0 lg:col-span-8 lg:col-start-5">
+        <h2 id="cotizaciones">1. Alcance de las cotizaciones</h2>
+        <p>Los precios promedio publicados en el sitio web son orientativos en pesos colombianos (COP). El valor definitivo, el cronograma de entregas y los requisitos técnicos se confirman por escrito antes de iniciar cada proyecto.</p>
+
+        <h2 id="entregas">2. Forma de trabajo y entregas</h2>
+        <ol>
+          <li><strong>Inicio:</strong> confirmación de alcance, entrega de insumos gráficos y primer abono acordado.</li>
+          <li><strong>Desarrollo:</strong> avances semanales en entorno de pruebas privado para revisión de la agencia.</li>
+          <li><strong>Cierre:</strong> despliegue en el servidor acordado y entrega de accesos finales.</li>
+        </ol>
+
+        <h2 id="garantia">3. Garantía técnica</h2>
+        <p>Todos los desarrollos incluyen un periodo de ajustes posteriores a la entrega para corregir cualquier comportamiento distinto al especificado en el alcance aprobado.</p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.documents a');
+  const articles = document.querySelectorAll<HTMLElement>('main article');
+  const contents = document.querySelector('main aside nav')!;
+
+  function selectDocument() {
+    const target = document.getElementById(location.hash.slice(1));
+    const active = target?.closest('article') ?? articles[0];
+    for (const article of articles) article.hidden = article !== active;
+    for (const link of links) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    const headings = Array.from(active.querySelectorAll('h2'));
+    contents.replaceChildren(...headings.map(heading => {
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      return link;
+    }));
+    if (target && target !== active) target.scrollIntoView();
+  }
+
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      selectDocument();
+    });
+  }
+  window.addEventListener('hashchange', selectDocument);
+  selectDocument();
+</script>
+
+<style>
+  .documents a {
+    @apply rounded-full bg-paper text-secondary border border-line px-gutter-md py-2 text-label-md transition-colors duration-state-change ease-state-change hover:border-outline-strong;
+  }
+  .documents a[aria-current] { @apply bg-brand text-paper border-brand; }
+  aside :global(a) { @apply text-label-md text-secondary hover:text-brand; }
+  article { @apply text-body-md text-secondary break-words; line-height: 1.7; }
+  article > * + * { @apply mt-5; }
+  article h2 {
+    @apply mt-10 pt-gutter-lg border-t border-line text-ink text-headline-lg-mobile font-medium;
+  }
+  article h2:first-child { @apply mt-0 pt-0 border-0; }
+  article strong { @apply text-ink font-semibold; }
+  article a { @apply text-brand underline underline-offset-4; }
+  article :is(ul, ol) { @apply pl-5 flex flex-col gap-2.5; line-height: 1.65; }
+  article ul { @apply list-disc; }
+  article ol { @apply list-decimal; }
+  blockquote { @apply border-l-[3px] border-brand bg-subtle py-gutter-md px-5 rounded-r text-ink text-[15px]; line-height: 1.6; }
+  table { @apply w-full min-w-[36rem] border-collapse text-[15px]; line-height: 1.5; }
+  th, td { @apply px-gutter-md py-3 text-left border-b border-line; }
+  th { @apply bg-subtle text-ink font-semibold; }
+  tr:last-child td { @apply border-b-0; }
+</style>

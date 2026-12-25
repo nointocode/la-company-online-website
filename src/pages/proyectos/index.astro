@@ -1,0 +1,49 @@
+---
+import Action from '../../components/Action.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getPublishedProjects } from '../../data/projects';
+
+const projects = await getPublishedProjects();
+const description = 'Explora casos reales de páginas de aterrizaje, sitios corporativos, tiendas online y plataformas a medida que ejecutamos bajo marca blanca.';
+---
+
+<Layout title="Todos los Proyectos — Taller Nexo" description={description}>
+  <div>
+    <header class="border-b border-line">
+      <div class="wrapper py-section-sm md:py-section-md flex flex-col gap-gutter-lg">
+        <nav aria-label="Ruta de navegación" class="flex items-center gap-gutter-xs font-mono text-mono-sm text-secondary">
+          <a href="/" class="hover:text-ink">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink">Todos los proyectos</span>
+        </nav>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <h1 class="text-display-md-mobile md:text-display-md text-balance">Proyectos desarrollados para agencias de la región</h1>
+            <p class="text-body-lg text-secondary text-pretty">{description}</p>
+          </div>
+          <span class="shrink-0 w-fit font-mono text-mono-sm text-secondary bg-subtle border border-line rounded-full px-gutter-md py-1.5">
+            {projects.length === 1 ? '1 caso publicado' : `${projects.length} casos publicados`}
+          </span>
+        </div>
+      </div>
+    </header>
+    <section aria-label="Proyectos" class="border-b border-line bg-subtle">
+      <div class="wrapper py-section-md grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        {projects.map(entry => <ProjectCard entry={entry} catalog />)}
+      </div>
+    </section>
+  </div>
+  <section class="border-b border-line">
+    <div class="wrapper py-section-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <h2 class="text-display-md-mobile md:text-headline-lg">¿Tu agencia tiene un proyecto similar en puerta?</h2>
+        <p class="text-body-md text-secondary text-pretty">Compártenos el alcance preliminar y te ayudamos a preparar una cotización clara para presentarle a tu cliente.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+        <Action href="/#contacto" icon="chat">Cotizar por WhatsApp</Action>
+        <Action href="/" variant="secondary">Volver al inicio</Action>
+      </div>
+    </div>
+  </section>
+</Layout>

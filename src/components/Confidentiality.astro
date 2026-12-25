@@ -1,0 +1,39 @@
+---
+const guarantees = [
+  {
+    icon: "verified_user",
+    description: "Entregables bajo la identidad de tu agencia."
+  },
+  {
+    icon: "gavel",
+    description: "Acuerdos de confidencialidad según lo acordado."
+  },
+  {
+    icon: "forum",
+    description: "Comunicación directa con tu equipo."
+  },
+  {
+    icon: "folder_zip",
+    description: "Accesos y archivos organizados para la entrega."
+  }
+];
+---
+
+<section id="confidencialidad" class="bg-inverse text-inverse-ink border-b border-inverse-line">
+  <div class="wrapper section-space grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+      <span class="inline-flex w-fit items-center rounded-full bg-accent text-ink px-gutter-md py-gutter-xs font-mono text-mono-sm">MARCA BLANCA &amp; NDA</span>
+      <h2 class="section-title text-inverse-ink text-balance">Tu marca al frente. Tu cliente siempre contigo.</h2>
+      <p class="text-body-lg text-inverse-secondary text-pretty">Sabemos que la confianza es uno de los activos más importantes de una agencia. Podemos trabajar bajo tu marca para que mantengas el control de la relación con tus clientes.</p>
+    </div>
+
+    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      {guarantees.map((guarantee) => (
+        <div class="rounded-lg border border-inverse-line bg-inverse-panel p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-accent" aria-hidden="true">{guarantee.icon}</span>
+          <p class="text-body-md text-inverse-ink">{guarantee.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

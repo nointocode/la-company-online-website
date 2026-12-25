@@ -1,0 +1,37 @@
+---
+const benefits = [
+  {
+    title: "Acepta más proyectos",
+    description: "Cuando se acumule el trabajo, cuenta con apoyo para desarrollar los proyectos que tu equipo no alcanza a cubrir."
+  },
+  {
+    title: "Mantén tus costos bajo control",
+    description: "Contrata el desarrollo por proyecto y evita aumentar tus costos fijos cada vez que llegue un nuevo cliente."
+  },
+  {
+    title: "Cuida tu rentabilidad",
+    description: "Con una referencia de costos desde el inicio, puedes preparar tus propuestas y definir tu margen con mayor claridad."
+  },
+  {
+    title: "Conserva la relación con tus clientes",
+    description: "Tu agencia sigue liderando la comunicación, la estrategia y la presentación de cada entrega."
+  }
+];
+---
+
+<section id="beneficios" class="border-b border-line bg-canvas">
+  <div class="wrapper section-space grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-4">
+      <h2 class="section-title text-ink text-balance">Haz crecer tu agencia con más flexibilidad</h2>
+    </div>
+
+    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+      {benefits.map((benefit) => (
+        <div class="flex flex-col gap-gutter-xs border-t border-line pt-gutter-md">
+          <h3 class="text-title-lg text-ink">{benefit.title}</h3>
+          <p class="text-body-md text-secondary text-pretty">{benefit.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

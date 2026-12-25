@@ -1,0 +1,57 @@
+---
+import Action from './Action.astro';
+import { filters } from '../data/portfolio';
+import ProjectCard from './ProjectCard.astro';
+import { getProjects } from '../data/projects';
+
+const projects = await getProjects();
+---
+
+<section id="portafolio" class="border-b border-line bg-subtle">
+  <div class="wrapper section-space flex flex-col gap-gutter-xl">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <h2 class="section-title text-ink text-balance">Mira lo que podemos construir juntos</h2>
+        <p class="text-body-md text-secondary text-pretty">Desde una landing para una campaña hasta una tienda online completa. Conoce algunos de los proyectos que podemos desarrollar para tu agencia.</p>
+      </div>
+
+      <div role="group" aria-label="Filtrar proyectos por categoría"
+        class="flex flex-wrap items-center gap-gutter-sm">
+        {filters.map(({ category, label }) => (
+          <button type="button" data-filter={category} aria-pressed={category === 'todos'}
+            class="rounded-full px-gutter-md py-2 text-label-md transition-colors duration-state-change ease-state-change border border-line bg-paper text-secondary hover:border-outline-strong aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-paper">
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+      {projects.map(entry => <ProjectCard entry={entry} />)}
+    </div>
+
+    <div class="pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md border-t border-line">
+      <p class="text-body-md text-ink">¿Tienes algo parecido en mente? Hablemos de tu proyecto.</p>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <Action href="/proyectos/" variant="secondary" icon="arrow_forward">Ver más proyectos</Action>
+
+        <Action href="#contacto" variant="link" icon="north_east">Cotizar un proyecto similar</Action>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('#portafolio [data-filter]');
+  const projects = document.querySelectorAll<HTMLElement>('#portafolio [data-category]');
+
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+      for (const project of projects) {
+        project.hidden = category !== 'todos' && category !== project.dataset.category;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,21 @@
+---
+import Navigation from './Navigation.astro';
+---
+
+<footer class="bg-subtle">
+  <div class="wrapper py-section-sm flex flex-col gap-gutter-lg">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="text-title-lg text-ink">Taller Nexo</span>
+        <p class="text-body-sm text-secondary">Apoyo en desarrollo web para agencias de Colombia y Latinoamérica.</p>
+      </div>
+
+      <Navigation footer />
+    </div>
+
+    <div class="pt-gutter-md border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+      <span class="font-mono text-mono-sm text-secondary">hola@tallernexo.co · Medellín, Colombia</span>
+      <a href="/legal/" class="text-label-sm text-secondary hover:text-ink">Política de tratamiento de datos</a>
+    </div>
+  </div>
+</footer>

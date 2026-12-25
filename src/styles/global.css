@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .wrapper { @apply max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin-desktop; }
+  .section-space { @apply py-section-md md:py-section-lg; }
+  .section-title { @apply text-headline-lg-mobile md:text-headline-lg; }
+  .card { @apply rounded-lg border border-line bg-paper p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full; }
+}
+
+html { scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+[hidden] { display: none !important; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] summary .faq-chevron { transform: rotate(180deg); }

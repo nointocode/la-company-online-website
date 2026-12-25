@@ -1,0 +1,45 @@
+---
+import Action from './Action.astro';
+
+const steps = [
+  {
+    number: "01.",
+    title: "Cuéntanos qué necesitas",
+    description: "Compártenos la idea, los objetivos y las funcionalidades que busca tu cliente."
+  },
+  {
+    number: "02.",
+    title: "Recibe una propuesta",
+    description: "Revisamos el alcance y te compartimos el costo estimado, los entregables y el tiempo de desarrollo."
+  },
+  {
+    number: "03.",
+    title: "Avanzamos contigo",
+    description: "Nos encargamos del desarrollo y mantenemos la comunicación con tu agencia durante el proceso."
+  },
+  {
+    number: "04.",
+    title: "Recibe el proyecto",
+    description: "Te entregamos el desarrollo y los accesos acordados para que puedas presentarlo a tu cliente."
+  }
+];
+---
+
+<section id="como-funciona" class="border-b border-line bg-subtle">
+  <div class="wrapper section-space flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+      <h2 class="section-title text-ink max-w-2xl text-balance">Tú consigues el proyecto. Nosotros te ayudamos a sacarlo adelante.</h2>
+      <Action href="#contacto">Tengo un proyecto</Action>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+      {steps.map((step) => (
+        <article class="rounded-lg border border-line bg-paper p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <span class="font-mono text-mono-md text-brand">{step.number}</span>
+          <h3 class="text-title-lg text-ink">{step.title}</h3>
+          <p class="text-body-md text-secondary text-pretty">{step.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

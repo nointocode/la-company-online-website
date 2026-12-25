@@ -1,0 +1,50 @@
+---
+const questions = [
+  {
+    question: "¿Pueden trabajar bajo la marca de mi agencia?",
+    answer: "Sí. Podemos preparar los entregables bajo tu marca y coordinar el proyecto directamente contigo."
+  },
+  {
+    question: "¿Los precios publicados son fijos?",
+    answer: "Son precios promedio que te sirven como referencia. El valor final depende del alcance, las funcionalidades y las necesidades del proyecto."
+  },
+  {
+    question: "¿Puedo contratar solo un proyecto?",
+    answer: "Sí. Podemos revisar proyectos puntuales según nuestra disponibilidad."
+  },
+  {
+    question: "¿Cuánto tarda el desarrollo?",
+    answer: "Depende del tipo de sitio y sus funcionalidades. Te compartimos un plazo estimado al revisar la propuesta."
+  },
+  {
+    question: "¿Qué necesito para solicitar una cotización?",
+    answer: "Una descripción del proyecto, las funcionalidades principales y las referencias que tengas. Si todavía estás definiendo el alcance, podemos revisarlo contigo."
+  },
+  {
+    question: "¿Qué pasa si mi cliente solicita cambios?",
+    answer: "Revisamos si los cambios están incluidos en el alcance acordado. Si requieren trabajo adicional, te compartimos el costo antes de avanzar."
+  },
+  {
+    question: "¿Ofrecen mantenimiento y hosting?",
+    answer: "Ofrecemos planes opcionales de mantenimiento, respaldos y actualizaciones bajo tu marca; el hosting se configura directamente en la cuenta de tu cliente o agencia."
+  }
+];
+---
+
+<section id="faq" class="border-b border-line bg-subtle">
+  <div class="max-w-4xl mx-auto px-page-margin-mobile md:px-page-margin-desktop section-space flex flex-col gap-gutter-xl">
+    <h2 class="section-title text-ink text-balance">Resolvamos algunas dudas</h2>
+
+    <div class="flex flex-col divide-y divide-line border border-line rounded-lg bg-paper">
+      {questions.map((faq, index) => (
+        <details class="p-gutter-lg" open={index === 0}>
+          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="text-title-md text-ink">{faq.question}</span>
+            <span class="material-symbols-outlined faq-chevron text-secondary transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-gutter-sm text-body-md text-secondary text-pretty">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

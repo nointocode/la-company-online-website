@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'link';
+  size?: 'regular' | 'compact' | 'full';
+  icon?: 'arrow_forward' | 'north_east' | 'chat';
+}
+const { href, variant = 'primary', size = 'regular', icon } = Astro.props;
+const external = href.startsWith('https://');
+---
+
+<a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'inline-flex items-center text-label-lg',
+    variant === 'link' ? 'gap-gutter-xs text-brand hover:underline' : 'justify-center gap-gutter-sm rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
+    variant === 'primary' && 'bg-brand text-paper hover:bg-brand-hover',
+    variant === 'secondary' && 'border border-line bg-paper text-ink hover:border-outline-strong hover:bg-subtle',
+    variant !== 'link' && {
+      regular: 'px-gutter-lg py-3',
+      compact: 'px-gutter-sm sm:px-gutter-md md:px-gutter-lg py-2 md:py-2.5',
+      full: 'w-full px-gutter-md py-2.5',
+    }[size],
+  ]}>
+  <slot />
+  {icon && <span class:list={['material-symbols-outlined text-[18px]', icon === 'chat' && 'order-first']} aria-hidden="true">{icon}</span>}
+</a>

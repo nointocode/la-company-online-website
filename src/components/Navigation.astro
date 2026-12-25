@@ -1,0 +1,36 @@
+---
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+const links = [
+  {
+    "href": Astro.url.pathname.startsWith('/proyectos/') ? '/proyectos/' : '/#portafolio',
+    "label": "Portafolio"
+  },
+  {
+    "href": "/#servicios",
+    "label": "Servicios"
+  },
+  {
+    "href": "/#como-funciona",
+    "label": "Cómo funciona"
+  },
+  {
+    "href": "/#faq",
+    "label": "Preguntas frecuentes"
+  },
+  {
+    "href": "/#contacto",
+    "label": "Contacto"
+  }
+];
+---
+
+<nav aria-label={footer ? 'Navegación de pie de página' : 'Navegación principal'}
+  class={footer ? "flex flex-wrap items-center gap-gutter-md" : "hidden lg:flex items-center gap-gutter-lg"}>
+  {links.map(({ href, label }, index) => (
+    <>
+      {footer && index > 0 && <span class="text-line" aria-hidden="true">·</span>}
+      <a href={href} class:list={[href === '/proyectos/' && !footer ? 'text-brand' : 'text-secondary hover:text-ink', footer ? 'text-label-md' : 'text-label-lg transition-colors duration-state-change ease-state-change']}>{label}</a>
+    </>
+  ))}
+</nav>
