@@ -1,19 +1,22 @@
 ---
+import ServiceComparison from './ServiceComparison.astro';
 import ServiceCard from './ServiceCard.astro';
 import { services } from '../data/services';
 ---
 
 <section id="servicios" class="border-b border-line bg-canvas">
-  <div class="wrapper section-space flex flex-col gap-gutter-xl">
+  <div class="wrapper py-gutter-xl md:py-section-sm flex flex-col gap-gutter-md">
     <div class="flex flex-col gap-gutter-sm max-w-3xl">
       <h2 class="section-title text-ink text-balance">¿Cuánto cuesta desarrollar tu próximo proyecto?</h2>
-      <p class="text-body-md text-secondary text-pretty">Consulta nuestros precios promedio y ten una referencia para preparar tus propuestas comerciales. Cada proyecto tiene sus particularidades, así que confirmamos el valor final después de revisar su alcance.</p>
+      <p class="text-body-md text-secondary text-pretty">Usa estos rangos y precios de referencia para preparar tus propuestas comerciales.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-start">
       {services.map(service => <ServiceCard service={service} />)}
     </div>
 
     <p class="text-body-sm text-secondary">Los precios publicados son orientativos. El valor final y los tiempos de entrega se confirman en la cotización.</p>
   </div>
 </section>
+
+<ServiceComparison />
