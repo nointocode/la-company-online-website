@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/La-Company-Online-principal.png';
+
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+---
+
+<a href="/#hero" class="inline-block w-fit shrink-0 rounded-sm focus-visible:ring-2 focus-visible:ring-brand">
+  <Image
+    src={logo}
+    alt="La Company Online"
+    width={168}
+    densities={[1, 2]}
+    loading={footer ? 'lazy' : 'eager'}
+    class:list={['h-auto', footer ? 'w-40' : 'w-28 sm:w-36 xl:w-40']}
+  />
+</a>

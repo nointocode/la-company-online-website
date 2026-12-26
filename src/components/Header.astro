@@ -1,19 +1,18 @@
 ---
+import { whatsappUrl } from '../data/contact';
+import BrandLogo from './BrandLogo.astro';
 import Navigation from './Navigation.astro';
 import Action from './Action.astro';
 ---
 
 <header class="sticky top-0 z-40 bg-canvas border-b border-line">
   <div class="wrapper py-gutter-md flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
-    <a href="/#hero" class="flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm">
-      <span class="w-8 h-8 shrink-0 rounded-full bg-brand text-paper flex items-center justify-center font-mono text-mono-sm">TN</span>
-      <span class="text-title-md md:text-title-lg text-ink">Taller Nexo</span>
-    </a>
+    <BrandLogo />
 
     <Navigation />
 
     <div class="flex items-center gap-gutter-sm min-w-0 text-center">
-      <Action href="/#contacto" variant="secondary" size="compact">Hablemos por WhatsApp</Action>
+      <Action href={whatsappUrl} variant="secondary" size="compact">Hablemos por WhatsApp</Action>
     </div>
   </div>
 </header>

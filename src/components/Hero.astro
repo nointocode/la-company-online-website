@@ -1,4 +1,5 @@
 ---
+import { whatsappUrl } from '../data/contact';
 import Action from './Action.astro';
 ---
 
@@ -12,7 +13,7 @@ import Action from './Action.astro';
       <div class="flex flex-wrap items-center gap-gutter-md">
         <Action href="#portafolio" icon="arrow_forward">Ver proyectos</Action>
 
-        <Action href="#contacto" variant="secondary">Hablemos por WhatsApp</Action>
+        <Action href={whatsappUrl} variant="secondary">Hablemos por WhatsApp</Action>
       </div>
 
     </div>
