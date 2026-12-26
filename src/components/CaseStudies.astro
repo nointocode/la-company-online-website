@@ -1,13 +1,19 @@
 ---
-interface Client {
-  name: string;
-  logo?: string;
-  mark?: 'exchange' | 'mountain';
-}
+import { Image } from 'astro:assets';
+import cfa from '../assets/clients/fundacion-cfa.png';
+import inCloud from '../assets/clients/incloud-marketing.png';
+import cesde from '../assets/clients/cesde.png';
+import mayorista from '../assets/clients/mayorista-de-materiales.png';
+import absorquim from '../assets/clients/absorquim.png';
+import gestilaboral from '../assets/clients/gestilaboral-ips.png';
 
-const clients: Client[] = [
-  { name: 'Kambio Pay', mark: 'exchange' },
-  { name: 'Café Sierra', mark: 'mountain' },
+const clients = [
+  { name: 'Fundación CFA', logo: cfa, width: 140 },
+  { name: 'inCloud Marketing', logo: inCloud, width: 190 },
+  { name: 'CESDE', logo: cesde, width: 156 },
+  { name: 'Mayorista de Materiales', logo: mayorista, width: 170 },
+  { name: 'Absorquim', logo: absorquim, width: 180 },
+  { name: 'Gestilaboral IPS', logo: gestilaboral, width: 184 },
 ];
 ---
 
@@ -19,26 +25,17 @@ const clients: Client[] = [
 
     <div class="w-full overflow-hidden">
       <div class="logo-track">
-        {[0, 1, 2, 3].map(copy => (
-          <ul aria-hidden={copy > 0 ? 'true' : undefined}>
-            {clients.map(({ name, logo, mark }) => (
-              <li data-mark={mark} class="flex items-center justify-center gap-gutter-sm font-semibold tracking-tight">
-                {logo ? <img src={logo} alt={name} class="w-40 max-h-16 object-contain" /> : (
-                  <>
-                    {mark === 'exchange' && (
-                      <svg viewBox="0 0 48 48" aria-hidden="true">
-                        <path fill="currentColor" d="M2 21 17 6h27L29 21zm44 6L31 42H4l15-15z" />
-                      </svg>
-                    )}
-                    {mark === 'mountain' && (
-                      <svg viewBox="0 0 48 48" aria-hidden="true">
-                        <circle fill="currentColor" cx="31" cy="10" r="5" />
-                        <path d="m3 38 15-24 15 24H3zm18 0 12-17 12 17H33" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
-                      </svg>
-                    )}
-                    <span class:list={[mark === 'mountain' && 'font-serif italic']}>{name}</span>
-                  </>
-                )}
+        {[0, 1].map(copy => (
+          <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+            {clients.map(({ name, logo, width }) => (
+              <li class="flex items-center justify-center">
+                <Image
+                  src={logo}
+                  alt={name}
+                  width={width}
+                  densities={[1, 2]}
+                  class="h-auto max-w-full"
+                />
               </li>
             ))}
           </ul>
@@ -53,33 +50,29 @@ const clients: Client[] = [
     display: flex;
     width: max-content;
     min-width: 200%;
-    animation: slide 15s linear infinite;
+    animation: slide 30s linear infinite;
   }
 
-  /* Four identical lists share the track. Shift by exactly one list. */
   ul {
     display: flex;
     flex: 1 0 auto;
-    min-width: 0;
     justify-content: space-around;
   }
 
   li {
-    padding: 1rem clamp(1rem, 3vw, 3rem);
-    white-space: nowrap;
-    font-size: clamp(1.125rem, 2.6vw, 2rem);
+    width: clamp(12rem, 18vw, 14rem);
+    padding-inline: 1rem;
+    /* Center the artwork independently of transparent space in square files. */
+    height: 6rem;
     filter: grayscale(1);
     transition: filter 200ms ease;
   }
 
-  li[data-mark="exchange"] { @apply text-brand; }
-  li[data-mark="mountain"] { color: #934521; }
-  svg { width: 1.15em; }
   .logo-track:hover { animation-play-state: paused; }
   li:hover { filter: none; }
 
   @keyframes slide {
-    to { transform: translateX(-25%); }
+    to { transform: translateX(-50%); }
   }
 
   @media (prefers-reduced-motion: reduce) {
