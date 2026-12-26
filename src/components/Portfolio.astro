@@ -1,10 +1,14 @@
 ---
+import { whatsappUrl } from '../data/contact';
 import Action from './Action.astro';
 import { filters } from '../data/portfolio';
 import ProjectCard from './ProjectCard.astro';
-import { getProjects } from '../data/projects';
+import { getPublishedProjects } from '../data/projects';
 
-const projects = await getProjects();
+const projects = await getPublishedProjects();
+const activeFilters = filters.filter(({ category }) =>
+  category === 'todos' || projects.some(({ data }) => data.category === category)
+);
 ---
 
 <section id="portafolio" class="border-b border-line bg-subtle">
@@ -17,7 +21,7 @@ const projects = await getProjects();
 
       <div role="group" aria-label="Filtrar proyectos por categoría"
         class="flex flex-wrap items-center gap-gutter-sm">
-        {filters.map(({ category, label }) => (
+        {activeFilters.map(({ category, label }) => (
           <button type="button" data-filter={category} aria-pressed={category === 'todos'}
             class="rounded-full px-gutter-md py-2 text-label-md transition-colors duration-state-change ease-state-change border border-line bg-paper text-secondary hover:border-outline-strong aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-paper">
             {label}
@@ -35,7 +39,7 @@ const projects = await getProjects();
       <div class="flex flex-wrap items-center gap-gutter-md">
         <Action href="/proyectos/" variant="secondary" icon="arrow_forward">Ver más proyectos</Action>
 
-        <Action href="#contacto" variant="link" icon="north_east">Cotizar un proyecto similar</Action>
+        <Action href={whatsappUrl} variant="link" icon="north_east">Cotizar un proyecto similar</Action>
       </div>
     </div>
   </div>

@@ -1,8 +1,8 @@
 ---
+import { whatsappUrl } from '../../data/contact';
 import { render } from 'astro:content';
 import Action from '../../components/Action.astro';
 import Layout from '../../layouts/Layout.astro';
-import { filters } from '../../data/portfolio';
 import { getPublishedProjects, type PublishedProject } from '../../data/projects';
 import '../../styles/project.css';
 
@@ -16,18 +16,17 @@ export async function getStaticPaths() {
 
 interface Props { entry: PublishedProject }
 const { entry } = Astro.props;
-const { title, category, detail } = entry.data;
-const categoryLabel = filters.find(filter => filter.category === category)?.label;
+const { title, detail } = entry.data;
+const context = [detail.location, detail.duration && `Entrega en ${detail.duration}`].filter(Boolean).join(' · ');
 const { Content } = await render(entry);
 const facts = [
   ['Categoría', detail.service],
   ['Tiempo de entrega', detail.duration],
   ['Modalidad', detail.mode],
-  ['Fuente de contenido', `${entry.id}.md`],
-];
+].filter(([, value]) => value);
 ---
 
-<Layout title={`${title} — Taller Nexo`} description={detail.summary}>
+<Layout title={`${title} — La Company Online`} description={detail.summary}>
   <header class="border-b border-line">
     <div class="wrapper py-section-sm md:py-section-md flex flex-col gap-gutter-lg">
       <nav aria-label="Ruta de navegación" class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-secondary">
@@ -39,14 +38,19 @@ const facts = [
       </nav>
       <div class="flex flex-col gap-gutter-md max-w-4xl">
         <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm">
-          <span class="text-brand bg-subtle border border-line rounded-full px-gutter-md py-1">{categoryLabel}</span>
-          <span class="text-secondary">{detail.location} · Entrega en {detail.duration}</span>
+          <span class="text-brand bg-subtle border border-line rounded-full px-gutter-md py-1">{detail.service}</span>
+          {context && <span class="text-secondary">{context}</span>}
         </div>
         <h1 class="text-display-md-mobile md:text-display-md text-balance">{title}</h1>
         <p class="text-body-lg text-secondary text-pretty">{detail.summary}</p>
+        {detail.website && (
+          <div>
+            <Action href={detail.website} icon="north_east">Visitar sitio web</Action>
+          </div>
+        )}
       </div>
       <div class="rounded-lg border border-line bg-subtle p-gutter-sm">
-        <img src={detail.image} alt={detail.alt} class="w-full aspect-[16/9] max-h-[520px] object-cover rounded-md" />
+        <img src={detail.image} alt={detail.alt} class:list={['w-full aspect-[16/9] max-h-[520px] rounded-md', entry.data.imageFit === 'contain' ? 'object-contain bg-paper' : 'object-cover']} />
       </div>
     </div>
   </header>
@@ -70,8 +74,8 @@ const facts = [
         </div>
         <div class="rounded-lg border border-line bg-paper p-gutter-lg flex flex-col gap-gutter-md">
           <h2 class="text-title-lg">¿Necesitas algo similar para tu cliente?</h2>
-          <p class="text-body-sm text-secondary text-pretty">Cuéntanos qué tipo de landing o sitio requiere tu agencia y te enviamos un estimado de costo y tiempo de entrega.</p>
-          <Action href="/#contacto" icon="chat">Cotizar proyecto similar</Action>
+          <p class="text-body-sm text-secondary text-pretty">Cuéntanos qué necesitas y te enviaremos un estimado de costo y tiempo de entrega.</p>
+          <Action href={whatsappUrl} icon="chat">Cotizar proyecto similar</Action>
           <a href="/proyectos/" class="inline-flex items-center justify-center gap-gutter-xs text-label-md text-secondary hover:text-ink pt-gutter-xs">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
             Ver todos los proyectos

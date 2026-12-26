@@ -1,14 +1,15 @@
 ---
+import { whatsappUrl } from '../../data/contact';
 import Action from '../../components/Action.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getPublishedProjects } from '../../data/projects';
 
 const projects = await getPublishedProjects();
-const description = 'Explora casos reales de páginas de aterrizaje, sitios corporativos, tiendas online y plataformas a medida que ejecutamos bajo marca blanca.';
+const description = 'Explora casos reales de páginas corporativas, plugins y desarrollos a medida para agencias y sus clientes.';
 ---
 
-<Layout title="Todos los Proyectos — Taller Nexo" description={description}>
+<Layout title="Todos los Proyectos — La Company Online" description={description}>
   <div>
     <header class="border-b border-line">
       <div class="wrapper py-section-sm md:py-section-md flex flex-col gap-gutter-lg">
@@ -41,7 +42,7 @@ const description = 'Explora casos reales de páginas de aterrizaje, sitios corp
         <p class="text-body-md text-secondary text-pretty">Compártenos el alcance preliminar y te ayudamos a preparar una cotización clara para presentarle a tu cliente.</p>
       </div>
       <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
-        <Action href="/#contacto" icon="chat">Cotizar por WhatsApp</Action>
+        <Action href={whatsappUrl} icon="chat">Cotizar por WhatsApp</Action>
         <Action href="/" variant="secondary">Volver al inicio</Action>
       </div>
     </div>

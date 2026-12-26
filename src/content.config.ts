@@ -11,6 +11,7 @@ const projects = defineCollection({
   schema: z.object({
     category: z.enum(categories),
     image: text,
+    imageFit: z.enum(['cover', 'contain']).default('cover'),
     alt: text,
     meta: text,
     title: text,
@@ -21,10 +22,11 @@ const projects = defineCollection({
     publishedAt: z.coerce.date().optional(),
     detail: z.object({
       slug: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-      location: text,
-      duration: text,
+      website: z.url({ protocol: /^https?$/ }).optional(),
+      location: text.optional(),
+      duration: text.optional(),
       service: text,
-      mode: text,
+      mode: text.optional(),
       summary: text,
       image: text,
       alt: text,

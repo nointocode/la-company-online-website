@@ -9,7 +9,7 @@ export const filters = [
   },
   {
     category: "corporativo",
-    label: "Sitios corporativos"
+    label: "Páginas corporativas"
   },
   {
     category: "tienda",
@@ -17,6 +17,14 @@ export const filters = [
   },
   {
     category: "software",
-    label: "Software"
+    label: "Desarrollo a medida"
+  },
+  {
+    category: "plugin",
+    label: "Plugins"
+  },
+  {
+    category: "mantenimiento",
+    label: "Mantenimiento web"
   }
 ] as const;
