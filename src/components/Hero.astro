@@ -3,9 +3,15 @@ import { whatsappUrl } from '../data/contact';
 import Action from './Action.astro';
 ---
 
-<section id="hero" class="border-b border-line bg-canvas">
-  <div class="wrapper section-space grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-    <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+<section id="hero" class="relative isolate border-b border-line bg-canvas">
+  <img
+    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=82"
+    alt=""
+    fetchpriority="high"
+    class="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+  />
+  <div class="wrapper pt-section-sm pb-40 md:pt-section-md lg:py-section-lg">
+    <div class="flex flex-col gap-gutter-lg max-w-2xl lg:w-7/12">
       <h1 class="text-display-lg-mobile md:text-display-lg text-ink text-balance">Más proyectos para tu agencia. Menos carga para tu equipo.</h1>
 
       <p class="text-body-lg text-secondary max-w-2xl text-pretty">Te ayudamos a desarrollar páginas web, tiendas online y soluciones digitales para tus clientes. Amplía tu capacidad de trabajo, cuida tu rentabilidad y crece sin aumentar tu nómina.</p>
@@ -17,11 +23,17 @@ import Action from './Action.astro';
       </div>
 
     </div>
-
-    <div class="lg:col-span-5">
-      <div class="rounded-lg border border-line bg-subtle p-gutter-sm">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRkwUmfw68se_bOKgotH_8KsZXYqNZ24NjAaPJS7ytLoOvWrmZMe7rwlOA1qpn2zQYOXZOwegqUngoF56DNyVZtVGu-qvENOl2dJdRJTcT2hUG1zvf5-vxXpcufMywsPAxY4lcoI45z-YexQhfk8vjZF-xWOBlzfI0wmfhcpyNGM5b0gRrsRxrwG95LG9BmNJB77i0Q9TAjmvZUMMCe-3hYl0yiqLodpe-oyx1i74BPeJlE0Es_GgJDf49dw" alt="Equipo de desarrollo web revisando interfaces digitales para agencias" class="w-full aspect-[4/3] object-cover rounded-md">
-      </div>
-    </div>
   </div>
 </section>
+
+<style>
+  img {
+    mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 8%) calc(100% - 10rem), black);
+  }
+
+  @media (min-width: 1024px) {
+    img {
+      mask-image: linear-gradient(to right, transparent 8%, rgb(0 0 0 / 9%) 56%, black 83%);
+    }
+  }
+</style>
